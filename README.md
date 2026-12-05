@@ -86,10 +86,12 @@ See `/coverage` in the app. In short:
 - 27 antidote cards: 18 label-only, 3 label plus off-label, 6 off-label (guideline-supported).
   6 cards show "See label / consult poison center" because no dose could be verified from an
   allowed source. Andexanet alfa is marked as withdrawn from the US market (FDA safety
-  communication) and carries no dose.
+  communication) and carries no dose. Cyproheptadine (serotonin toxicity, off-label) shows no
+  dose because only secondary sources give one.
 - Not covered: corrected calcium (the common 0.8 factor is a later modification of Payne's
-  formula and performs poorly), extended-release or repeated acetaminophen ingestions (the
-  nomogram check refuses them), pediatric-specific dosing beyond what labels state, regional
+  formula and performs poorly), repeated or staggered acetaminophen ingestions (the
+  nomogram check refuses them; extended-release products get a warning that a single point may
+  underestimate risk), pediatric-specific dosing beyond what labels state, regional
   antivenoms, and many single-agent toxins (e.g. lithium, beta-blocker or calcium-channel
   blocker specifics beyond the antidote cards).
 - Found an error? Open a [rules correction](https://github.com/drmedhealth/antidotelens/issues/new?template=rules_correction.yml)

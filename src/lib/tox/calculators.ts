@@ -192,7 +192,7 @@ export function evaluateNomogram(input: NomogramInput): NomogramResult {
   const threshold = treatmentLine(input.hours);
   const extra = input.extendedRelease
     ? [
-        "Extended-release product: the label (2.2) advises a repeat level at 8 to 10 h if the 4-h level is below the line.",
+        "Extended-release product: a single nomogram point may underestimate risk. The label (2.2) advises a repeat level at 8 to 10 h if the 4-h level is below the line. Consult your Poison Center (1-800-222-1222) or a medical toxicologist.",
       ]
     : [];
   return {

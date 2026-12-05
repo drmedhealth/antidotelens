@@ -21,6 +21,8 @@ const NOT_COVERED = [
   "Corrected calcium: the commonly used 0.8 x albumin formula is a later modification of Payne 1973 and performs poorly in low albumin (Kenny 2021); measure ionized calcium instead. Not implemented.",
   "Pediatric-specific toxidrome thresholds: vital-sign cut-offs are adult conventions.",
   "Staggered, repeated supratherapeutic or unknown-time acetaminophen ingestion risk assessment (the nomogram does not apply; the app says so).",
+  "Cyproheptadine dosing for serotonin toxicity: only secondary sources give a regimen, so the card shows no dose (consult the poison center).",
+  "Extended-release acetaminophen: the app warns that a single nomogram point may underestimate risk and advises a repeat level, but does not model delayed absorption.",
   "Acetaminophen levels in µmol/L (enter mcg/mL, which equals mg/L).",
   "Hallucinogen, withdrawal (alcohol, sedative, opioid), serotonin-vs-NMS differentiation beyond the listed features, and many single-agent syndromes (lithium, valproate, beta-blocker or calcium channel blocker shock patterns, sulfonylurea hypoglycemia, isoniazid seizures).",
   "Glucagon dosing for beta-blocker poisoning from the 2023 AHA focused update (full text could not be fetched; the card cites a review instead).",

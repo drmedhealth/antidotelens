@@ -1045,7 +1045,6 @@ export const ANTIDOTES: readonly Antidote[] = [
         "Antihistamine overdose in infants and young children can cause hallucinations, CNS depression, convulsions, respiratory and cardiac arrest, and death (WARNINGS)",
         "Additive effects with alcohol and other CNS depressants (WARNINGS)",
         "Dizziness, sedation and hypotension are more likely in elderly patients (WARNINGS)",
-        "Label adult allergy dosing: total daily dose not to exceed 0.5 mg/kg/day; usual range 4-20 mg/day, occasionally up to 32 mg/day (DOSAGE AND ADMINISTRATION)",
       ],
     },
     offLabel: [
@@ -1070,10 +1069,11 @@ export const ANTIDOTES: readonly Antidote[] = [
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12059600/",
         section:
           "Management of serotonin syndrome - Pharmacological options: Cyproheptadine and chlorpromazine",
-        doseText:
-          "The initial dose is usually 12 mg, followed by 2 mg every 2 hours if symptoms persist, up to a maximum of 32 mg over 24 hours.",
+        // The regimen is in a secondary review only, so no number is shown (coordinator decision,
+        // 2026-12-05): the card falls back to "See label / consult poison center".
+        doseText: null,
         summary:
-          "This open-access review describes cyproheptadine as an H1 antihistamine with antiserotonergic properties that is commonly used for moderate-to-severe serotonin syndrome. It gives the 12 mg load, then 2 mg every 2 hours, up to 32 mg per 24 hours. A 2026 case report and review (Front Pharmacol, doi 10.3389/fphar.2026.1825964, PMC13260176) gives the same regimen.",
+          "This open-access review describes cyproheptadine as an H1 antihistamine with antiserotonergic properties that is commonly used for moderate-to-severe serotonin syndrome. The dose appears only in secondary sources, so AntidoteLens does not show one: consult the poison center or a medical toxicologist. A 2026 case report and review (Front Pharmacol, doi 10.3389/fphar.2026.1825964, PMC13260176) describes the same use.",
       },
     ],
     verifiedOn: "2026-12-05",

@@ -20,6 +20,7 @@ export function NumberField({
   variant = "field",
   testId,
   hint,
+  inputClassName,
 }: {
   label: string;
   unit?: string;
@@ -31,6 +32,8 @@ export function NumberField({
   variant?: "tile" | "field";
   testId?: string;
   hint?: string;
+  /** Extra classes for the input, e.g. a minimum width so 3-digit values are never clipped. */
+  inputClassName?: string;
 }) {
   const id = useId();
   const [text, setText] = useState(value === null ? "" : String(value));
@@ -73,6 +76,7 @@ export function NumberField({
             "num w-full min-w-0 rounded-lg border bg-surface text-ink focus:ring-3 focus:ring-primary/25 focus:outline-none",
             invalid ? "border-danger" : "border-line/60 focus:border-primary",
             tile ? "mt-1 px-2 py-1 text-[28px] leading-none font-bold" : "px-3 py-2 text-base",
+            inputClassName,
           )}
         />
         {unit && <span className="num shrink-0 text-sm font-bold text-muted">{unit}</span>}

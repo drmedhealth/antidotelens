@@ -429,8 +429,9 @@ function NomogramCard() {
         </p>
         <p>
           Not for unknown time of ingestion, staggered or repeated supratherapeutic ingestion, or
-          after 24 h. Extended-release products need a repeat level. The label notes risk may be
-          underestimated with chronic alcohol use, malnutrition or CYP2E1 inducers.
+          after 24 h. With extended-release products a single point may underestimate risk: repeat
+          the level and consult the poison center. The label notes risk may be underestimated with
+          chronic alcohol use, malnutrition or CYP2E1 inducers.
         </p>
       </div>
       <fieldset className="mt-3">

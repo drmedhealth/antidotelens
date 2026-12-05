@@ -167,6 +167,7 @@ export function CaseForm() {
                 min={0}
                 max={350}
                 testId="sbp"
+                inputClassName="min-w-[5ch] px-2 text-xl font-bold"
               />
               <NumberField
                 key={`dbp${version}`}
@@ -176,6 +177,7 @@ export function CaseForm() {
                 min={0}
                 max={250}
                 testId="dbp"
+                inputClassName="min-w-[5ch] px-2 text-xl font-bold"
               />
             </div>
           </div>

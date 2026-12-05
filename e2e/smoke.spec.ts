@@ -185,6 +185,39 @@ for (const path of ["/", "/assess", "/calculators", "/antidotes", "/coverage", "
   });
 }
 
+/** True when the typed value fits inside the input's content box (nothing clipped). */
+function valueFits(el: HTMLInputElement) {
+  const cs = getComputedStyle(el);
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!ctx) return false;
+  ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  return el.scrollWidth <= el.clientWidth && ctx.measureText(el.value).width <= room;
+}
+
+for (const width of [320, 390, 768, 1024, 1280]) {
+  test(`3-digit blood pressure values are fully visible at ${width}px`, async ({ page }) => {
+    await attest(page);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/assess");
+    for (const [id, value] of [
+      ["sbp", "188"],
+      ["dbp", "124"],
+    ] as const) {
+      const input = page.getByTestId(id);
+      await input.fill(value);
+      expect(await input.evaluate(valueFits), `${id} at ${width}px`).toBe(true);
+    }
+    // Control: the same check does catch a clipped value.
+    const clipped = await page.getByTestId("sbp").evaluate((el: HTMLInputElement, fits) => {
+      el.style.width = "28px";
+      el.style.minWidth = "0";
+      return new Function("el", `return (${fits})(el)`)(el) as boolean;
+    }, valueFits.toString());
+    expect(clipped).toBe(false);
+  });
+}
+
 test("unknown routes show the 404 page", async ({ page }) => {
   await attest(page);
   const response = await page.goto("/no-such-page");

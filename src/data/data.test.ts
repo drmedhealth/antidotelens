@@ -43,6 +43,20 @@ describe("rules data: citations", () => {
     }
   });
 
+  it("cyproheptadine shows no dose (only secondary sources give one) but keeps its citations", () => {
+    const c = ANTIDOTES.find((x) => x.id === "cyproheptadine");
+    expect(c?.label?.dosingQuote ?? null).toBeNull();
+    expect(c?.offLabel.length).toBeGreaterThan(0);
+    for (const o of c?.offLabel ?? []) {
+      expect(o.doseText).toBeNull();
+      expect(o.url).toMatch(/^https:/);
+      expect(`${o.summary} ${o.doseText ?? ""}`).not.toMatch(/\d+\s*mg/);
+    }
+    const andexanet = ANTIDOTES.find((x) => x.id === "andexanet-alfa");
+    expect(andexanet?.market?.status).toBe("withdrawn");
+    expect(andexanet?.market?.url).toMatch(/^https:\/\/www\.fda\.gov\//);
+  });
+
   it("every toxidrome feature cites a known source and links to real antidote cards", () => {
     const ids = new Set(ANTIDOTES.map((a) => a.id));
     for (const t of TOXIDROMES) {

@@ -143,7 +143,10 @@ describe("acetaminophen treatment line", () => {
       extendedRelease: true,
     });
     expect(r.status).toBe("below");
-    expect(r.reasons.join(" ")).toMatch(/8 to 10 h/);
+    const text = r.reasons.join(" ");
+    expect(text).toMatch(/8 to 10 h/);
+    expect(text).toMatch(/single nomogram point may underestimate risk/);
+    expect(text).toMatch(/Poison Center/);
   });
   it("is incomplete without both values", () => {
     expect(
