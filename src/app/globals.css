@@ -1,0 +1,470 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (driven by next-themes). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * AntidoteLens design system: "Resus bay / clinical monitor". Fast, dense, built to be read at
+ * a glance under time pressure. Space Grotesk headings, Atkinson Hyperlegible body, JetBrains
+ * Mono tabular figures for every number. Medium radius (10-12px), flat colour blocks for
+ * separation (no decorative shadows), thick coloured left edges that encode likelihood.
+ * Palette ("tox lab"): near-black green ink, antidote green, lime highlight, hazard coral.
+ * SOLID COLOURS ONLY: every fill is a token, no colour blends and no blurred glow blobs.
+ * Tokens are "R G B" triplets so Tailwind opacity modifiers work (bg-primary/10).
+ * Legacy token names are kept so components stay portable across the family:
+ *   primary = antidote green, navy = near-black green, sun = lime, pop = hazard coral.
+ * Motion is minimal (150ms or less) and never delays a result.
+ * Semantic states are deliberately off-brand hues so danger is never mistaken for the brand:
+ *   danger = raspberry, warn = amber, ok = teal.
+ * Every text/background pair was checked for WCAG 2.2 AA in both themes.
+ */
+:root {
+  --c-canvas: 244 250 246; /* #F4FAF6 */
+  --c-surface: 255 255 255;
+  --c-surface-2: 234 244 238;
+  --c-ink: 14 26 20; /* #0E1A14 near-black green */
+  --c-muted: 74 93 82;
+  --c-line: 169 194 179;
+  --c-shadow: 14 26 20;
+  --c-primary: 6 118 71; /* deep antidote green for text and fills on light (5.7:1 with white) */
+  --c-primary-ink: 255 255 255;
+  --c-brand: 18 183 106; /* #12B76A bright antidote green (fills with ink text only) */
+  --c-navy: 17 36 26;
+  --c-navy-deep: 11 21 16;
+  --c-electric: 18 183 106;
+  --c-sun: 181 230 29; /* #B5E61D lime highlight */
+  --c-sun-soft: 240 250 204;
+  --c-pop: 255 90 78; /* #FF5A4E hazard coral */
+  --c-pop-ink: 185 56 21;
+  --c-pop-soft: 255 233 230;
+  --c-on-pop: 14 26 20;
+  --c-sky-soft: 227 245 234;
+  --c-ok: 14 116 144; /* teal */
+  --c-ok-soft: 224 245 250;
+  --c-warn: 138 90 0; /* amber */
+  --c-warn-soft: 255 244 214;
+  --c-danger: 180 18 79; /* raspberry */
+  --c-danger-soft: 253 231 239;
+  --c-on-navy: 255 255 255;
+  --c-sun-ink: 14 26 20;
+  color-scheme: light;
+}
+
+.dark {
+  --c-canvas: 8 17 12; /* #08110C */
+  --c-surface: 15 29 21;
+  --c-surface-2: 22 41 30;
+  --c-ink: 234 247 239;
+  --c-muted: 163 191 174;
+  --c-line: 62 92 74;
+  --c-shadow: 2 6 4;
+  --c-primary: 46 211 138;
+  --c-primary-ink: 8 17 12;
+  --c-brand: 46 211 138;
+  --c-navy: 11 22 16;
+  --c-navy-deep: 5 11 8;
+  --c-electric: 46 211 138;
+  --c-sun: 195 240 58;
+  --c-sun-soft: 43 58 12;
+  --c-pop: 255 107 94;
+  --c-pop-ink: 255 154 144;
+  --c-pop-soft: 61 21 18;
+  --c-on-pop: 8 17 12;
+  --c-sky-soft: 19 48 34;
+  --c-ok: 94 211 238;
+  --c-ok-soft: 11 46 54;
+  --c-warn: 251 191 36;
+  --c-warn-soft: 58 44 8;
+  --c-danger: 255 122 168;
+  --c-danger-soft: 61 15 34;
+  --c-on-navy: 255 255 255;
+  --c-sun-ink: 8 17 12;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: rgb(var(--c-canvas));
+  --color-surface: rgb(var(--c-surface));
+  --color-surface-2: rgb(var(--c-surface-2));
+  --color-ink: rgb(var(--c-ink));
+  --color-muted: rgb(var(--c-muted));
+  --color-line: rgb(var(--c-line));
+  --color-shadow: rgb(var(--c-shadow));
+  --color-primary: rgb(var(--c-primary));
+  --color-primary-ink: rgb(var(--c-primary-ink));
+  --color-brand: rgb(var(--c-brand));
+  --color-on-pop: rgb(var(--c-on-pop));
+  --color-navy: rgb(var(--c-navy));
+  --color-navy-deep: rgb(var(--c-navy-deep));
+  --color-electric: rgb(var(--c-electric));
+  --color-sun: rgb(var(--c-sun));
+  --color-sun-soft: rgb(var(--c-sun-soft));
+  --color-sun-ink: rgb(var(--c-sun-ink));
+  --color-pop: rgb(var(--c-pop));
+  --color-pop-ink: rgb(var(--c-pop-ink));
+  --color-pop-soft: rgb(var(--c-pop-soft));
+  --color-sky-soft: rgb(var(--c-sky-soft));
+  --color-ok: rgb(var(--c-ok));
+  --color-ok-soft: rgb(var(--c-ok-soft));
+  --color-warn: rgb(var(--c-warn));
+  --color-warn-soft: rgb(var(--c-warn-soft));
+  --color-danger: rgb(var(--c-danger));
+  --color-danger-soft: rgb(var(--c-danger-soft));
+  --color-on-navy: rgb(var(--c-on-navy));
+
+  --font-display: var(--font-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans:
+    var(--font-atkinson), "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --radius-tile: 0.75rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Flat by design: separation comes from solid colour blocks and borders, not shadows. */
+  --shadow-sticker: none;
+  --shadow-sticker-sm: none;
+  --shadow-sticker-lg: none;
+  --shadow-sticker-pop: none;
+  --shadow-sticker-sun: none;
+  --shadow-soft: none;
+  --shadow-lift: none;
+  --shadow-ring-pop: 0 0 0 3px rgb(var(--c-pop) / 0.35);
+  --shadow-ring-blue: 0 0 0 3px rgb(var(--c-primary) / 0.3);
+
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-bob-slow: bob 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  /* One gentle "look here" pulse (transform only); used with motion-safe: so it never runs
+     under prefers-reduced-motion. */
+  --animate-nudge: nudge 0.9s var(--ease-out-expo) 0.5s 1 both;
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    35% {
+      transform: scale(1.025);
+    }
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Shape-only masks for flat dot grids: paint a token colour and mask it. */
+:root {
+  --dot-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='9' cy='9' r='1.1'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 10rem;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 16px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold tracking-tight;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  a {
+    @apply text-primary;
+  }
+  ::selection {
+    @apply bg-sun text-sun-ink;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-electric));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .dark :focus-visible {
+    outline-color: rgb(var(--c-sun));
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-line) / 0.6) transparent;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Buttons are utilities so variants and @apply compose (Tailwind 4). */
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-[10px] border border-transparent px-4 py-2.5 font-display text-[15px] leading-none font-bold whitespace-nowrap no-underline select-none;
+  @apply transition-[background-color,border-color,color] duration-150 ease-out;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-sm {
+  @apply px-3.5 py-2 text-sm;
+}
+@utility btn-lg {
+  @apply px-7 py-3.5 text-base;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-primary-ink hover:bg-primary/90;
+}
+/* Near-black text on hazard coral: white on coral fails AA at button sizes. */
+@utility btn-pop {
+  @apply btn bg-pop text-on-pop hover:bg-pop/85;
+}
+@utility btn-sun {
+  @apply btn bg-sun text-sun-ink hover:bg-sun/85;
+}
+@utility btn-ghost {
+  @apply btn bg-transparent text-ink hover:bg-ink/[0.06];
+}
+@utility btn-outline {
+  @apply btn border-line/60 bg-surface text-ink hover:border-primary hover:text-primary;
+}
+@utility btn-on-navy {
+  @apply btn border-on-navy/30 bg-transparent text-on-navy hover:border-on-navy/60 hover:bg-on-navy/10;
+}
+
+@layer components {
+  /* Numbers: monospace tabular figures so columns of vitals and doses line up. */
+  .num {
+    @apply font-mono;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Monitor-style tile for a vital sign or lab value. */
+  .tile {
+    @apply rounded-xl border border-line/50 bg-surface p-3 dark:border-line/70;
+  }
+  /* Thick left edge that encodes likelihood / severity. */
+  .edge {
+    @apply border-l-[6px];
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-xl border border-line/40 bg-surface dark:border-line/60;
+  }
+  .card-flat {
+    @apply rounded-xl bg-surface-2;
+  }
+  .card-hover {
+    @apply transition-colors duration-150 hover:border-primary;
+  }
+
+  /* Forms */
+  .input {
+    @apply w-full rounded-[10px] border border-line/70 bg-surface px-3 py-2.5 text-ink transition duration-200;
+    @apply placeholder:text-muted/80 hover:border-line/70 focus:border-primary focus:ring-3 focus:ring-primary/25 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-lg border border-line/60 bg-surface px-3 py-1.5 text-sm font-bold text-ink transition-colors duration-150;
+  }
+  .chip-active {
+    @apply border-transparent bg-primary text-primary-ink;
+  }
+
+  /* Typography */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-md bg-sky-soft px-2.5 py-1 font-mono text-xs font-bold tracking-[0.12em] text-primary uppercase;
+  }
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl;
+  }
+  .section-sub {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg;
+  }
+  /* Flat highlighter band under a headline word (box-shadow keeps it a solid token colour). */
+  .squiggle {
+    @apply px-1;
+    box-shadow: inset 0 -0.42em 0 rgb(var(--c-sun) / 0.85);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .dark .squiggle {
+    box-shadow: inset 0 -0.42em 0 rgb(var(--c-pop) / 0.5);
+  }
+  .mark-block {
+    @apply rounded-lg px-2;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .kbd {
+    @apply inline-flex min-w-[1.4rem] items-center justify-center rounded-md border border-line/50 bg-surface px-1.5 py-px font-mono text-[11px] font-bold text-muted;
+  }
+  .dot-layer {
+    pointer-events: none;
+    background-color: currentColor;
+    -webkit-mask-image: var(--dot-mask);
+    mask-image: var(--dot-mask);
+    -webkit-mask-size: 18px 18px;
+    mask-size: 18px 18px;
+  }
+  .link-underline {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition:
+      text-decoration-color 0.25s ease,
+      color 0.2s ease;
+  }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Prose for legal and methods pages */
+  .prose-page {
+    @apply max-w-3xl text-[15.5px] leading-relaxed text-ink;
+  }
+  .prose-page h2 {
+    @apply mt-10 mb-3 text-2xl;
+  }
+  .prose-page h3 {
+    @apply mt-6 mb-2 text-lg;
+  }
+  .prose-page p {
+    @apply mb-4 text-ink/90;
+  }
+  .prose-page ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5;
+  }
+  .prose-page ol {
+    @apply mb-4 list-decimal space-y-1.5 pl-5;
+  }
+  .prose-page a {
+    @apply font-semibold underline decoration-primary/40 underline-offset-4 hover:decoration-primary;
+  }
+  .prose-page .not-prose p,
+  .prose-page .not-prose h3 {
+    @apply mt-0 mb-0;
+  }
+  .prose-page .not-prose p + p {
+    @apply mt-2;
+  }
+  .prose-page code {
+    @apply rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.88em];
+  }
+
+  /* ---- Editor highlights: never colour alone; each kind has its own underline style ---- */
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-ink/[0.07] dark:bg-on-navy/[0.08];
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-color: rgb(var(--c-surface) / 0.55);
+    animation: var(--animate-shimmer);
+  }
+}
+
+/* ---- Print: case summary only ---- */
+@media print {
+  @page {
+    margin: 16mm 16mm 18mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .print-sheet * {
+    color: #000 !important;
+  }
+}
+
+/* Referenced from component CSS (not only via utilities), so declared globally too. */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ECG trace: a dash sweeps along a static path. Ambient only; reduced motion keeps it still. */
+@keyframes ecg-sweep {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ecg-sweep {
+  stroke-dasharray: 220 980;
+  animation: ecg-sweep 3.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecg-sweep {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}

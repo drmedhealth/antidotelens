@@ -1,0 +1,64 @@
+name: Rules correction
+description: A threshold, toxidrome feature, calculator formula, label quote or citation is wrong or out of date
+title: "[Rules correction] "
+labels: [rules-correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Corrections are merged only with an **official or published source**. **Never include patient information.**
+        Allowed sources: FDA labels (DailyMed, openFDA, Drugs@FDA), ATSDR, CDC/NIOSH, HHS CHEMM, NLM, and peer-reviewed guidelines with a DOI. We cannot use Poisindex, Lexicomp, UpToDate, LITFL or Goldfrank's content.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is affected?
+      options:
+        - Antidote card (label quote, indication, caution, set ID)
+        - Antidote card (off-label use or its citation)
+        - Toxidrome feature or weight
+        - Hunter criteria
+        - Calculator formula or threshold
+        - Acetaminophen nomogram
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule or card id
+      description: e.g. antidote "naloxone", toxidrome feature "opioid.pupils", source "purssell"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What AntidoteLens shows now
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What the source says
+      description: Quote only the few words needed; summarise the rest.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official source URL
+      placeholder: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=...
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Exact section, table or page
+      placeholder: "2.2 Recommended Dosage"
+    validations:
+      required: true
+  - type: input
+    id: checked
+    attributes:
+      label: Date you checked the source (YYYY-MM-DD)
+    validations:
+      required: true
